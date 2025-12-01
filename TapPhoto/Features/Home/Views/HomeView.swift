@@ -157,6 +157,7 @@ struct HomeView: View {
                 ImagePickerWrapper(sourceType: .camera, selectedImage: $selectedImage) {
                     navigateToEditor = true
                 }
+                .ignoresSafeArea()
             }
         }
     }

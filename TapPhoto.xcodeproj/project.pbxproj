@@ -35,6 +35,7 @@
 		E530B0AA2EDD92A700C925A7 /* FilterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterType.swift; sourceTree = "<group>"; };
 		E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorComponents.swift; sourceTree = "<group>"; };
 		E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardButton.swift; sourceTree = "<group>"; };
+		E530B0BB2EDDD91600C925A7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E5AE75722EDC85540084C64D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E5AE75742EDC85540084C64D /* TapPhotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapPhotoApp.swift; sourceTree = "<group>"; };
 		E5AE75832EDC88B80084C64D /* EditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditState.swift; sourceTree = "<group>"; };
@@ -155,6 +156,7 @@
 		E5AE757D2EDC85BA0084C64D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				E530B0BB2EDDD91600C925A7 /* Info.plist */,
 				E5AE75722EDC85540084C64D /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -415,6 +417,7 @@
 				DEVELOPMENT_TEAM = H2BNZ76HRY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TapPhoto/Resources/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "拍摄图片";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "保存图片";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "选取图片";
@@ -451,6 +454,7 @@
 				DEVELOPMENT_TEAM = H2BNZ76HRY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TapPhoto/Resources/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "拍摄图片";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "保存图片";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "选取图片";
