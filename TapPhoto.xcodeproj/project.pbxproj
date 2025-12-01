@@ -6,17 +6,40 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E530B0932EDC8D0300C925A7 /* LayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0922EDC8CFD00C925A7 /* LayerModel.swift */; };
+		E530B0952EDC8DED00C925A7 /* ImageProcessingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0942EDC8DE300C925A7 /* ImageProcessingService.swift */; };
+		E530B0972EDC8EB200C925A7 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0962EDC8E9F00C925A7 /* PhotoLibraryService.swift */; };
+		E530B0992EDC8ECE00C925A7 /* EditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0982EDC8EC700C925A7 /* EditorViewModel.swift */; };
+		E530B09C2EDC8EFA00C925A7 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B09B2EDC8EF200C925A7 /* HomeView.swift */; };
+		E530B09F2EDC8F2700C925A7 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B09E2EDC8F2000C925A7 /* EditorView.swift */; };
+		E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */; };
+		E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0A82EDD705400C925A7 /* CollageMakerView.swift */; };
+		E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0AA2EDD92A700C925A7 /* FilterType.swift */; };
+		E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */; };
+		E530B0B12EDDC68400C925A7 /* HomeCardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */; };
+		E5AE75762EDC85540084C64D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AE75722EDC85540084C64D /* Assets.xcassets */; };
+		E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75742EDC85540084C64D /* TapPhotoApp.swift */; };
+		E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75832EDC88B80084C64D /* EditState.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		E530B0922EDC8CFD00C925A7 /* LayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerModel.swift; sourceTree = "<group>"; };
+		E530B0942EDC8DE300C925A7 /* ImageProcessingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageProcessingService.swift; sourceTree = "<group>"; };
+		E530B0962EDC8E9F00C925A7 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
+		E530B0982EDC8EC700C925A7 /* EditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViewModel.swift; sourceTree = "<group>"; };
+		E530B09B2EDC8EF200C925A7 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E530B09E2EDC8F2000C925A7 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		E530B0A82EDD705400C925A7 /* CollageMakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollageMakerView.swift; sourceTree = "<group>"; };
+		E530B0AA2EDD92A700C925A7 /* FilterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterType.swift; sourceTree = "<group>"; };
+		E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorComponents.swift; sourceTree = "<group>"; };
+		E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardButton.swift; sourceTree = "<group>"; };
+		E5AE75722EDC85540084C64D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E5AE75742EDC85540084C64D /* TapPhotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapPhotoApp.swift; sourceTree = "<group>"; };
+		E5AE75832EDC88B80084C64D /* EditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditState.swift; sourceTree = "<group>"; };
 		E5B39CE22ED9998D0053595A /* TapPhoto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapPhoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		E5B39CE42ED9998D0053595A /* TapPhoto */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = TapPhoto;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E5B39CDF2ED9998D0053595A /* Frameworks */ = {
@@ -29,10 +52,135 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E530B09A2EDC8EEC00C925A7 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0AF2EDDC67300C925A7 /* Views */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		E530B09D2EDC8F1200C925A7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */,
+				E530B09E2EDC8F2000C925A7 /* EditorView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E530B0A62EDD704000C925A7 /* Collage */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0A72EDD704800C925A7 /* Views */,
+			);
+			path = Collage;
+			sourceTree = "<group>";
+		};
+		E530B0A72EDD704800C925A7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0A82EDD705400C925A7 /* CollageMakerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E530B0AE2EDDC64D00C925A7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0982EDC8EC700C925A7 /* EditorViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		E530B0AF2EDDC67300C925A7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */,
+				E530B09B2EDC8EF200C925A7 /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E5AE75752EDC85540084C64D /* TapPhoto */ = {
+			isa = PBXGroup;
+			children = (
+				E5AE757E2EDC85C70084C64D /* Utils */,
+				E5AE757D2EDC85BA0084C64D /* Resources */,
+				E5AE757C2EDC85B20084C64D /* Models */,
+				E5AE757B2EDC85AB0084C64D /* Services */,
+				E5AE757A2EDC859E0084C64D /* Features */,
+				E5AE75792EDC85990084C64D /* App */,
+			);
+			path = TapPhoto;
+			sourceTree = "<group>";
+		};
+		E5AE75792EDC85990084C64D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E5AE75742EDC85540084C64D /* TapPhotoApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E5AE757A2EDC859E0084C64D /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0A62EDD704000C925A7 /* Collage */,
+				E530B09A2EDC8EEC00C925A7 /* Home */,
+				E5AE75802EDC85ED0084C64D /* Editor */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		E5AE757B2EDC85AB0084C64D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0962EDC8E9F00C925A7 /* PhotoLibraryService.swift */,
+				E530B0942EDC8DE300C925A7 /* ImageProcessingService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E5AE757C2EDC85B20084C64D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0AA2EDD92A700C925A7 /* FilterType.swift */,
+				E530B0922EDC8CFD00C925A7 /* LayerModel.swift */,
+				E5AE75832EDC88B80084C64D /* EditState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E5AE757D2EDC85BA0084C64D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E5AE75722EDC85540084C64D /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E5AE757E2EDC85C70084C64D /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		E5AE75802EDC85ED0084C64D /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0AE2EDDC64D00C925A7 /* ViewModels */,
+				E530B09D2EDC8F1200C925A7 /* Views */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
 		E5B39CD92ED9998D0053595A = {
 			isa = PBXGroup;
 			children = (
-				E5B39CE42ED9998D0053595A /* TapPhoto */,
+				E5AE75752EDC85540084C64D /* TapPhoto */,
 				E5B39CE32ED9998D0053595A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,9 +207,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				E5B39CE42ED9998D0053595A /* TapPhoto */,
 			);
 			name = TapPhoto;
 			packageProductDependencies = (
@@ -109,6 +254,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E5AE75762EDC85540084C64D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +265,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E530B09F2EDC8F2700C925A7 /* EditorView.swift in Sources */,
+				E530B0992EDC8ECE00C925A7 /* EditorViewModel.swift in Sources */,
+				E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */,
+				E530B0972EDC8EB200C925A7 /* PhotoLibraryService.swift in Sources */,
+				E530B0932EDC8D0300C925A7 /* LayerModel.swift in Sources */,
+				E530B0952EDC8DED00C925A7 /* ImageProcessingService.swift in Sources */,
+				E530B09C2EDC8EFA00C925A7 /* HomeView.swift in Sources */,
+				E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */,
+				E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */,
+				E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */,
+				E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */,
+				E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */,
+				E530B0B12EDDC68400C925A7 /* HomeCardButton.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,11 +415,15 @@
 				DEVELOPMENT_TEAM = H2BNZ76HRY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "拍摄图片";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "保存图片";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "选取图片";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -288,11 +451,15 @@
 				DEVELOPMENT_TEAM = H2BNZ76HRY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "拍摄图片";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "保存图片";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "选取图片";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

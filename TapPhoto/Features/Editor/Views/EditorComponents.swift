@@ -1,0 +1,345 @@
+import SwiftUI
+
+// 文字图层视图
+struct TextLayer: View {
+    let layer: TextLayerModel
+    var viewModel: EditorViewModel
+    
+    @State private var currentScale: CGFloat = 1.0
+    @State private var currentRotation: Angle = .zero
+    @State private var dragOffset: CGSize = .zero
+    
+    var body: some View {
+        Text(layer.text)
+            .font(.system(size: layer.fontSize, weight: .bold))
+            .foregroundColor(layer.color)
+            .padding(8)
+            .background(Color.white.opacity(0.001)) // 扩大点击区域
+            .overlay(
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(Color.white.opacity(0.5), lineWidth: 1)
+            )
+            .scaleEffect(layer.scale * currentScale)
+            .rotationEffect(layer.rotation + currentRotation)
+            .position(x: layer.position.x + dragOffset.width, y: layer.position.y + dragOffset.height)
+            .gesture(
+                SimultaneousGesture(
+                    // 1. 拖拽
+                    DragGesture()
+                        .onChanged { val in dragOffset = val.translation }
+                        .onEnded { val in
+                            let newPos = CGPoint(x: layer.position.x + val.translation.width,
+                                                 y: layer.position.y + val.translation.height)
+                            viewModel.updateTextLayer(id: layer.id, position: newPos)
+                            dragOffset = .zero
+                        },
+                    // 2. 旋转和缩放
+                    MagnificationGesture()
+                        .onChanged { val in currentScale = val }
+                        .onEnded { val in
+                            viewModel.updateTextLayer(id: layer.id, scale: layer.scale * val)
+                            currentScale = 1.0
+                        }
+                )
+                .simultaneously(with: RotationGesture()
+                    .onChanged { val in currentRotation = val }
+                    .onEnded { val in
+                        viewModel.updateTextLayer(id: layer.id, rotation: layer.rotation + val)
+                        currentRotation = .zero
+                    }
+                )
+            )
+    }
+}
+
+// 文字输入弹窗
+struct TextInputView: View {
+    @Binding var text: String
+    @Binding var color: Color
+    var onCommit: () -> Void
+    @Environment(\.presentationMode) var presentationMode
+    
+    let colors: [Color] = [.white, .black, .red, .orange, .yellow, .green, .blue, .purple]
+    
+    var body: some View {
+        NavigationView {
+            VStack {
+                TextField("请输入文字...", text: $text)
+                    .font(.system(size: 30))
+                    .padding()
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(10)
+                    .padding()
+                
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        ForEach(colors, id: \.self) { c in
+                            Circle()
+                                .fill(c)
+                                .frame(width: 40, height: 40)
+                                .overlay(
+                                    Circle().stroke(Color.gray, lineWidth: color == c ? 3 : 0)
+                                )
+                                .onTapGesture { color = c }
+                        }
+                    }
+                    .padding()
+                }
+                
+                Spacer()
+            }
+            .navigationTitle("编辑文字")
+            .navigationBarItems(
+                leading: Button("取消") { presentationMode.wrappedValue.dismiss() },
+                trailing: Button("确定") {
+                    onCommit()
+                    presentationMode.wrappedValue.dismiss()
+                }
+            )
+        }
+    }
+}
+
+// 底部 Tab 按钮
+struct TabButton: View {
+    let icon: String
+    let text: String
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: 20))
+                Text(text)
+                    .font(.system(size: 10))
+            }
+            .frame(maxWidth: .infinity)
+            .foregroundColor(isSelected ? .white : .gray)
+            .padding(.vertical, 8)
+        }
+    }
+}
+
+// 比例按钮
+struct RatioButton: View {
+    let label: String
+    let ratio: CGFloat?      // 如果是 nil，代表"自由"或"原图"（具体含义由 ViewModel 决定）
+    var currentRatio: CGFloat? = nil // 可选，用于判断是否选中
+    var isSelected: Bool? = nil      // 如果外部直接传入选中状态，优先使用这个
+    let action: () -> Void
+    
+    // 计算属性：判断是否选中
+    private var active: Bool {
+        if let sel = isSelected { return sel }
+        if ratio == nil && currentRatio == nil { return true }
+        guard let r1 = ratio, let r2 = currentRatio else { return false }
+        return abs(r1 - r2) < 0.01
+    }
+    
+    var body: some View {
+        Button(action: action) {
+            Text(label)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(active ? .black : .white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(active ? Color.white : Color.gray.opacity(0.3))
+                .cornerRadius(15)
+        }
+    }
+}
+
+// MARK: - 5. 图标按钮 (旋转/翻转)
+struct IconButton: View {
+    let icon: String
+    let label: String
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            VStack {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(.white)
+                Text(label)
+                    .font(.caption)
+                    .foregroundColor(.gray)
+            }
+        }
+    }
+}
+
+// 滤镜缩略图
+struct FilterThumbnailView: View {
+    let filter: FilterType
+    let sourceImage: UIImage?
+    let isSelected: Bool
+    let service: ImageProcessingService
+    
+    @State private var filteredThumbnail: UIImage?
+    
+    var body: some View {
+        VStack(spacing: 5) {
+            ZStack {
+                if let thumb = filteredThumbnail {
+                    Image(uiImage: thumb)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 60, height: 60)
+                        .cornerRadius(5)
+                        .clipped()
+                } else {
+                    RoundedRectangle(cornerRadius: 5)
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 60, height: 60)
+                }
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: 5)
+                    .stroke(isSelected ? Color.blue : Color.clear, lineWidth: 2)
+            )
+            
+            Text(filter.rawValue)
+                .font(.caption)
+                .foregroundColor(isSelected ? .blue : .gray)
+        }
+        .onAppear { generateThumbnail() }
+        .onChange(of: sourceImage) { _ in generateThumbnail() }
+    }
+    
+    private func generateThumbnail() {
+        guard let source = sourceImage else { return }
+        DispatchQueue.global(qos: .userInteractive).async {
+            let result = service.generateFilteredImage(from: source, type: filter)
+            DispatchQueue.main.async { self.filteredThumbnail = result }
+        }
+    }
+}
+
+// 裁剪层
+struct CropOverlayView: View {
+    @Binding var cropRect: CGRect // 归一化坐标 0~1
+    let imageSize: CGSize
+    let viewSize: CGSize
+    var onCropCommit: (CGRect) -> Void
+    
+    var imageDisplayRect: CGRect {
+        let widthRatio = viewSize.width / imageSize.width
+        let heightRatio = viewSize.height / imageSize.height
+        let scale = min(widthRatio, heightRatio)
+        
+        let w = imageSize.width * scale
+        let h = imageSize.height * scale
+        let x = (viewSize.width - w) / 2
+        let y = (viewSize.height - h) / 2
+        
+        return CGRect(x: x, y: y, width: w, height: h)
+    }
+    
+    var body: some View {
+        let displayRect = imageDisplayRect
+        let activeRect = CGRect(
+            x: displayRect.minX + cropRect.minX * displayRect.width,
+            y: displayRect.minY + cropRect.minY * displayRect.height,
+            width: cropRect.width * displayRect.width,
+            height: cropRect.height * displayRect.height
+        )
+        
+        ZStack {
+            // 裁剪框边框
+            Rectangle()
+                .stroke(Color.white, lineWidth: 2)
+                .frame(width: max(0, activeRect.width), height: max(0, activeRect.height))
+                .position(x: activeRect.midX, y: activeRect.midY)
+            
+            // 九宫格
+            if activeRect.width > 0 {
+                VStack {
+                    Divider().background(Color.white.opacity(0.5))
+                    Spacer()
+                    Divider().background(Color.white.opacity(0.5))
+                }
+                .frame(width: activeRect.width, height: activeRect.height)
+                .position(x: activeRect.midX, y: activeRect.midY)
+                
+                HStack {
+                    Divider().background(Color.white.opacity(0.5))
+                    Spacer()
+                    Divider().background(Color.white.opacity(0.5))
+                }
+                .frame(width: activeRect.width, height: activeRect.height)
+                .position(x: activeRect.midX, y: activeRect.midY)
+            }
+            
+            // 四角手柄
+            CornerHandle(position: CGPoint(x: activeRect.minX, y: activeRect.minY)) { drag in
+                updateRect(drag: drag, corner: .topLeft, displayRect: displayRect)
+            }
+            CornerHandle(position: CGPoint(x: activeRect.maxX, y: activeRect.minY)) { drag in
+                updateRect(drag: drag, corner: .topRight, displayRect: displayRect)
+            }
+            CornerHandle(position: CGPoint(x: activeRect.minX, y: activeRect.maxY)) { drag in
+                updateRect(drag: drag, corner: .bottomLeft, displayRect: displayRect)
+            }
+            CornerHandle(position: CGPoint(x: activeRect.maxX, y: activeRect.maxY)) { drag in
+                updateRect(drag: drag, corner: .bottomRight, displayRect: displayRect)
+            }
+        }
+    }
+    
+    enum Corner { case topLeft, topRight, bottomLeft, bottomRight }
+    
+    func updateRect(drag: CGSize, corner: Corner, displayRect: CGRect) {
+        let deltaX = drag.width / displayRect.width
+        let deltaY = drag.height / displayRect.height
+        
+        var newRect = cropRect
+        
+        switch corner {
+        case .topLeft:
+            newRect.origin.x += deltaX
+            newRect.origin.y += deltaY
+            newRect.size.width -= deltaX
+            newRect.size.height -= deltaY
+        case .topRight:
+            newRect.origin.y += deltaY
+            newRect.size.width += deltaX
+            newRect.size.height -= deltaY
+        case .bottomLeft:
+            newRect.origin.x += deltaX
+            newRect.size.width -= deltaX
+            newRect.size.height += deltaY
+        case .bottomRight:
+            newRect.size.width += deltaX
+            newRect.size.height += deltaY
+        }
+        
+        // 安全性检查
+        if newRect.width > 0.1 && newRect.height > 0.1 &&
+            newRect.minX >= 0 && newRect.minY >= 0 &&
+            newRect.maxX <= 1.0 && newRect.maxY <= 1.0 {
+            cropRect = newRect
+            onCropCommit(newRect)
+        }
+    }
+}
+
+struct CornerHandle: View {
+    var position: CGPoint
+    var onDrag: (CGSize) -> Void
+    
+    var body: some View {
+        Circle()
+            .fill(Color.white)
+            .frame(width: 20, height: 20)
+            .position(position)
+            .gesture(
+                DragGesture()
+                    .onChanged { val in
+                        onDrag(val.translation)
+                    }
+            )
+    }
+}
