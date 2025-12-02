@@ -26,6 +26,9 @@ struct EditorView: View {
     @State private var canvasOffset: CGSize = .zero
     @State private var lastCanvasOffset: CGSize = .zero
     
+    private let topBarHeight: CGFloat = 180
+    private let bottomToolHeight: CGFloat = 200
+    
     enum ToolType {
         case filter, crop, rotate, adjust, text
     }
@@ -71,12 +74,14 @@ struct EditorView: View {
     }
     
     var body: some View {
+/////////////////////////// 布局
         ZStack {
             // 深色背景 (纯黑)
             Color.black.edgesIgnoringSafeArea(.all)
-            
             VStack(spacing: 0) {
+//////////////////////////// -- 上方 取消/保存
                 HStack {
+                
                     Button("取消") {
                         presentationMode.wrappedValue.dismiss()
                     }
@@ -96,10 +101,11 @@ struct EditorView: View {
                     }
                 }
                 .padding()
-                .background(Color.black.opacity(0.5))
-                
+                .background(Color.black)
+                .zIndex(10)
                 Spacer()
                 
+/////////////////////////// -- 图片区域
                 GeometryReader { geo in
                     ZStack {
                         if let preview = viewModel.previewImage {
@@ -107,12 +113,13 @@ struct EditorView: View {
                                 // 图片层
                                 Image(uiImage: preview)
                                     .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .scaledToFit()
                                 // 文字层
                                 ForEach(viewModel.textLayers) { layer in
                                     TextLayer(layer: layer, viewModel: viewModel)
                                 }
                             }
+                            .position(x: geo.size.width / 2, y: geo.size.height / 2)
                             .rotationEffect(.degrees(viewModel.editState.rotation))
                             .scaleEffect(
                                 x: viewModel.editState.isFlippedH ? -1 : 1,
@@ -161,16 +168,16 @@ struct EditorView: View {
                                 .foregroundColor(.white)
                         }
                     }
-                    .clipped()
+//                    .clipped()
                 }
-                
+                .frame(height: UIScreen.main.bounds.height - topBarHeight - bottomToolHeight)
                 Spacer()
-                
+
+/////////////////////////// -- 底部工具区
                 VStack(spacing: 0) {
                     toolDetailPanel
-                        .frame(height: 110)
-                        .padding(.horizontal)
-                        .padding(.top, 5)
+                        .frame(height: 150)
+                        .padding(.bottom, -10)
                     
                     Divider().background(Color.white.opacity(0.15))
                     
@@ -194,11 +201,10 @@ struct EditorView: View {
                             showTextInput = true
                         }.environment(\.locale, Locale.init(identifier: "en"))
                     }
-                    .padding(.top, 10)
-                    .padding(.bottom, 10)
                 }
                 .background(Color.black)
             }
+//////////////////////////////////////////////////////
             if viewModel.showSaveSuccessAlert {
                 Color.black.opacity(0.7)
                     .edgesIgnoringSafeArea(.all)
@@ -287,7 +293,7 @@ struct EditorView: View {
         switch currentTool {
         case .filter:
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 15) {
+                HStack(spacing: 20) {
                     ForEach(FilterType.allCases) { filter in
                         FilterThumbnailView(
                             filter: filter,
@@ -359,7 +365,7 @@ struct EditorView: View {
             }
             
         case .rotate:
-            HStack(spacing: 30) {
+            HStack(spacing: 20) {
                 IconButton(icon: "rotate.left", label: "左旋90°") {
                     withAnimation { viewModel.leftRotate() }
                 }
@@ -375,10 +381,10 @@ struct EditorView: View {
             }
             
         case .adjust:
-            VStack(spacing: 20) {
+            VStack(spacing: 10) {
                 // 调节项图标列表
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 25) {
+                    HStack(spacing: 20) {
                         ForEach(AdjustToolType.allCases) { tool in
                             let isSelected = selectedAdjustTool == tool
                             let currentValue = getValue(for: tool)
@@ -466,8 +472,8 @@ struct EditorView: View {
                 Slider(value: binding, in: selectedAdjustTool.range)
                     .accentColor(.yellow)
                     .padding(.horizontal)
-                    .padding(.bottom, 5)
-                
+                    .padding(.bottom, 20)
+                    
                 
             }
             
