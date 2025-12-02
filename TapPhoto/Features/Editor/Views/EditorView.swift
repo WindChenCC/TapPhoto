@@ -131,7 +131,7 @@ struct EditorView: View {
                             currentTool = .text
                             tempText = ""
                             showTextInput = true
-                        }
+                        }.environment(\.locale, Locale.init(identifier: "en"))
                     }
                     .padding(.top, 10)
                     .padding(.bottom, 20)
