@@ -16,6 +16,12 @@ struct EditorView: View {
     @State private var tempText = ""
     @State private var tempTextColor: Color = .white
     
+    // 画布交互状态
+    @State private var canvasScale: CGFloat = 1.0
+    @State private var lastCanvasScale: CGFloat = 1.0
+    @State private var canvasOffset: CGSize = .zero
+    @State private var lastCanvasOffset: CGSize = .zero
+    
     enum ToolType {
         case filter, crop, rotate, adjust, text
     }
@@ -94,31 +100,47 @@ struct EditorView: View {
                 GeometryReader { geo in
                     ZStack {
                         if let preview = viewModel.previewImage {
-                            // 图片层
-                            Image(uiImage: preview)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .rotationEffect(.degrees(viewModel.editState.rotation))
-                                .scaleEffect(
-                                    x: viewModel.editState.isFlippedH ? -1 : 1,
-                                    y: viewModel.editState.isFlippedV ? -1 : 1
-                                )
-                                // 非裁剪模式下支持缩放
-                                .scaleEffect(currentTool == .crop ? 1.0 : viewModel.canvasScale)
-                                .offset(currentTool == .crop ? .zero : viewModel.canvasOffset)
-                                .gesture(
-                                    currentTool == .crop ? nil :
-                                        MagnificationGesture()
-                                        .onChanged { val in viewModel.canvasScale = val }
-                                )
-                                .frame(width: geo.size.width, height: geo.size.height)
-                            
-                            // 文字层
-                            if currentTool != .crop {
+                            ZStack {
+                                // 图片层
+                                Image(uiImage: preview)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                // 文字层
                                 ForEach(viewModel.textLayers) { layer in
                                     TextLayer(layer: layer, viewModel: viewModel)
                                 }
                             }
+                            .rotationEffect(.degrees(viewModel.editState.rotation))
+                            .scaleEffect(
+                                x: viewModel.editState.isFlippedH ? -1 : 1,
+                                y: viewModel.editState.isFlippedV ? -1 : 1
+                            )
+                            .scaleEffect(canvasScale)
+                            .offset(canvasOffset)
+                            .gesture(
+                                SimultaneousGesture(
+                                    MagnificationGesture()
+                                        .onChanged { val in
+                                            canvasScale = lastCanvasScale * val
+                                        }
+                                        .onEnded { val in
+                                            lastCanvasScale *= val
+                                            canvasScale = lastCanvasScale
+                                        },
+                                    DragGesture()
+                                        .onChanged { val in
+                                            canvasOffset = CGSize (
+                                                width: lastCanvasOffset.width + val.translation.width,
+                                                height: lastCanvasOffset.height + val.translation.height
+                                            )
+                                        }
+                                        .onEnded { val in
+                                            lastCanvasOffset.width += val.translation.width
+                                            lastCanvasOffset.height += val.translation.height
+                                            canvasOffset = lastCanvasOffset
+                                        }
+                                )
+                            )
                             
                             // 裁剪覆盖层
                             if currentTool == .crop {
