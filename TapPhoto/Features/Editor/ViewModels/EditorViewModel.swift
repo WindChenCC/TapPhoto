@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 
 class EditorViewModel: ObservableObject {
-    // --- 输入 ---
+    // 输入
     @Published var originalImage: UIImage? {
         didSet {
             editState.reset()
@@ -26,24 +26,24 @@ class EditorViewModel: ObservableObject {
         }
     }
     
-    // --- 编辑状态 ---
+    // 编辑状态
     @Published var editState = EditState()
     @Published var textLayers: [TextLayerModel] = []
     
-    // --- 视图控制 ---
+    // 视图控制
     @Published var previewImage: UIImage?
     @Published var thumbnailImage: UIImage?
     
     @Published var canvasScale: CGFloat = 1.0
     @Published var canvasOffset: CGSize = .zero
     
-    // 当前 UI 上显示的裁剪框 (归一化 0~1)
+    // 当前 UI 上显示的裁剪框
     @Published var currentCropRect: CGRect = CGRect(x: 0, y: 0, width: 1, height: 1)
     
     @Published var showSaveSuccessAlert = false
     @Published var isSaving = false
     
-    // --- 依赖服务 ---
+    // 依赖服务
     let processingService = ImageProcessingService()
     private let photoService = PhotoLibraryService()
     private var cancellables = Set<AnyCancellable>()
@@ -91,8 +91,6 @@ class EditorViewModel: ObservableObject {
         }
     }
     
-    // MARK: - 裁剪功能
-    
     // 设置比例裁剪 (1:1, 4:3 等)
     func setCropRatio(_ ratio: CGFloat?) {
         guard let img = originalImage else { return }
@@ -128,18 +126,14 @@ class EditorViewModel: ObservableObject {
         applyChanges()
     }
     
-    // 更新自由裁剪框 (来自 UI 手势)
+    // 更新自由裁剪框
     func updateFreeCrop(_ rect: CGRect) {
         self.currentCropRect = rect
         self.editState.cropRect = rect
-        // 注意：这里可能需要防抖，或者仅在手势结束时调用 applyChanges
-        // 为了流畅，建议在 View 层 DragGesture.onEnded 时调用此方法更新 Model，
-        // 而 onChanged 只更新 View 层的临时 State。
-        // 这里假设调用频率较低或直接应用。
         applyChanges()
     }
     
-    // MARK: - 其他功能
+    // 旋转
     func leftRotate() {
         editState.rotation -= 90
     }

@@ -40,12 +40,12 @@ class ImageProcessingService {
             
         case .vintage:
             // 复古：棕褐色调 + 降低饱和度
-            // 1. 先应用棕褐色 (Sepia)
+            // 应用棕褐色
             let sepiaFilter = CIFilter.sepiaTone()
             sepiaFilter.inputImage = input
             sepiaFilter.intensity = 0.9
             
-            // 2. 降低一点对比度模拟旧照片的朦胧感
+            // 降低一点对比度模拟旧照片的朦胧感
             let colorFilter = CIFilter.colorControls()
             colorFilter.inputImage = sepiaFilter.outputImage
             colorFilter.contrast = 0.9
@@ -90,12 +90,15 @@ class ImageProcessingService {
     func processPreview(image: UIImage, state: EditState) -> UIImage? {
         guard let ciImage = CIImage(image: image) else { return nil }
         
+        // 滤镜
         let filteredImage = applyFilter(ciImage, type: state.filterType)
         
+        // 基础调节
         let filter = CIFilter.colorControls()
         filter.inputImage = filteredImage
-        filter.brightness = Float(state.brightness)
-        filter.contrast = Float(state.contrast)
+        filter.brightness = Float(state.brightness) / 200.0
+        filter.contrast = 1.0 + Float(state.contrast) / 100.0
+        filter.saturation = 1.0 + Float(state.saturation) / 100.0
         
         guard let output = filter.outputImage else { return nil }
         
