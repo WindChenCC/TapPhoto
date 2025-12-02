@@ -13,7 +13,10 @@ struct ShareSheet: UIViewControllerRepresentable {
             .assignToContact,
             .print,
             .markupAsPDF,
-            .openInIBooks
+            .openInIBooks,
+            .airDrop,
+            .message,
+            .mail
         ]
         
         return controller
