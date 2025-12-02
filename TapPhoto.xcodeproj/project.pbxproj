@@ -21,6 +21,7 @@
 		E5AE75762EDC85540084C64D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AE75722EDC85540084C64D /* Assets.xcassets */; };
 		E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75742EDC85540084C64D /* TapPhotoApp.swift */; };
 		E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75832EDC88B80084C64D /* EditState.swift */; };
+		E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +41,7 @@
 		E5AE75742EDC85540084C64D /* TapPhotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapPhotoApp.swift; sourceTree = "<group>"; };
 		E5AE75832EDC88B80084C64D /* EditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditState.swift; sourceTree = "<group>"; };
 		E5B39CE22ED9998D0053595A /* TapPhoto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapPhoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +66,7 @@
 		E530B09D2EDC8F1200C925A7 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */,
 				E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */,
 				E530B09E2EDC8F2000C925A7 /* EditorView.swift */,
 			);
@@ -280,6 +283,7 @@
 				E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */,
 				E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */,
 				E530B0B12EDDC68400C925A7 /* HomeCardButton.swift in Sources */,
+				E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

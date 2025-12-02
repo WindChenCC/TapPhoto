@@ -43,6 +43,9 @@ class EditorViewModel: ObservableObject {
     @Published var showSaveSuccessAlert = false
     @Published var isSaving = false
     
+    // 分享
+    var sharingImage: UIImage?
+    
     // 依赖服务
     let processingService = ImageProcessingService()
     private let photoService = PhotoLibraryService()
@@ -176,7 +179,10 @@ class EditorViewModel: ObservableObject {
             self.photoService.saveImageToAlbum(image: finalImage) { success, _ in
                 DispatchQueue.main.async {
                     self.isSaving = false
-                    if success { self.showSaveSuccessAlert = true }
+                    if success {
+                        self.sharingImage = finalImage
+                        self.showSaveSuccessAlert = true
+                    }
                 }
             }
         }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct EditorView: View {
+    @Environment(\.colorScheme) var colorScheme
     var image: UIImage?
     @StateObject private var viewModel = EditorViewModel()
     @Environment(\.presentationMode) var presentationMode
@@ -15,6 +16,9 @@ struct EditorView: View {
     @State private var showTextInput = false
     @State private var tempText = ""
     @State private var tempTextColor: Color = .white
+    
+    // 系统分享表单显示
+    @State private var showShareSheet = false
     
     // 画布交互状态
     @State private var canvasScale: CGFloat = 1.0
@@ -68,11 +72,10 @@ struct EditorView: View {
     
     var body: some View {
         ZStack {
-            // 1. 深色背景 (纯黑)
+            // 深色背景 (纯黑)
             Color.black.edgesIgnoringSafeArea(.all)
             
             VStack(spacing: 0) {
-                // MARK: - Top Bar
                 HStack {
                     Button("取消") {
                         presentationMode.wrappedValue.dismiss()
@@ -165,7 +168,7 @@ struct EditorView: View {
                 
                 VStack(spacing: 0) {
                     toolDetailPanel
-                        .frame(height: 120)
+                        .frame(height: 110)
                         .padding(.horizontal)
                         .padding(.top, 5)
                     
@@ -196,23 +199,84 @@ struct EditorView: View {
                 }
                 .background(Color.black)
             }
+            if viewModel.showSaveSuccessAlert {
+                Color.black.opacity(0.7)
+                    .edgesIgnoringSafeArea(.all)
+                    .onTapGesture {
+                        viewModel.showSaveSuccessAlert = false
+                    }
+                VStack(spacing: 20) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 60))
+                        .foregroundColor(.green)
+                    
+                    Text("保存成功！")
+                        .font(.title2.bold())
+                        .foregroundColor(colorScheme == .dark ? .white : .black)
+                    
+                    Text("图片已保存至系统相册")
+                        .font(.subheadline)
+                        .foregroundColor(colorScheme == .dark ? .white : .black)
+                    
+                    Divider().background(Color.gray)
+                    
+                    Button(action:{
+                        viewModel.showSaveSuccessAlert = false
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                            showShareSheet = true
+                        }
+                    }) {
+                        HStack {
+                            ZStack {
+                                Circle().fill(Color.black)
+                                Image(systemName: "music.note")
+                                    .font(.system(size: 20, weight: .bold))
+                                    .foregroundColor(.white)
+                            }
+                            .frame(width: 30, height: 30)
+                            
+                            Text("分享到抖音")
+                                .fontWeight(.bold)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.white)
+                        .foregroundColor(.black)
+                        .cornerRadius(12)
+                    }
+                    
+                    Button("完成") {
+                        viewModel.showSaveSuccessAlert = false
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                    .foregroundColor(.gray)
+                    .padding(.top, 5)
+                }
+                .padding(30)
+                .background(Color(UIColor.systemGray6))
+                .cornerRadius(20)
+                .padding(.horizontal, 40)
+                .transition(.scale.combined(with: .opacity))
+            }
         }
+    
         .navigationBarHidden(true)
         .onAppear {
             if let img = image {
                 viewModel.originalImage = img
             }
         }
-        .alert(isPresented: $viewModel.showSaveSuccessAlert) {
-            Alert(title: Text("保存成功"), message: Text("图片已保存到相册"), dismissButton: .default(Text("好的")) {
-                presentationMode.wrappedValue.dismiss()
-            })
-        }
         .sheet(isPresented: $showTextInput) {
             TextInputView(text: $tempText, color: $tempTextColor) {
                 if !tempText.isEmpty {
                     viewModel.addText(tempText, color: tempTextColor)
                 }
+            }
+        }
+        // 系统分享
+        .sheet(isPresented: $showShareSheet) {
+            if let img = viewModel.sharingImage {
+                ShareSheet(items: [img])
             }
         }
     }
