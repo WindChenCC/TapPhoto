@@ -1,4 +1,5 @@
 import SwiftUI
+import Photos
 
 struct HomeView: View {
     // 获取系统当前的颜色模式 (Light/Dark)
@@ -62,13 +63,7 @@ struct HomeView: View {
                                 icon: "wand.and.stars",
                                 color: cardBlue,
                                 action: {
-                                    // 检查相册权限/可用性
-                                    if UIImagePickerController.isSourceTypeAvailable(.photoLibrary) {
-                                        showImagePicker = true
-                                    } else {
-                                        errorMessage = "当前设备不支持访问相册"
-                                        showSourceErrorAlert = true
-                                    }
+                                    showImagePicker = true
                                 }
                             )
                             
@@ -160,6 +155,9 @@ struct HomeView: View {
                 .ignoresSafeArea()
             }
         }
+        .onAppear {
+             PHPhotoLibrary.requestAuthorization { _ in }
+         }
     }
 }
 
