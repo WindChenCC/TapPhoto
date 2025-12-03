@@ -68,6 +68,7 @@
 		E5C9C0752EE01DC1001AC2CF /* FilterThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterThumbnailView.swift; sourceTree = "<group>"; };
 		E5C9C0772EE020FE001AC2CF /* AdjustToolType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustToolType.swift; sourceTree = "<group>"; };
 		E5C9C0792EE02340001AC2CF /* TextToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextToolView.swift; sourceTree = "<group>"; };
+		E5C9C07B2EE029E8001AC2CF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -205,6 +206,7 @@
 		E5B39CD92ED9998D0053595A = {
 			isa = PBXGroup;
 			children = (
+				E5C9C07B2EE029E8001AC2CF /* README.md */,
 				E5AE75752EDC85540084C64D /* TapPhoto */,
 				E5B39CE32ED9998D0053595A /* Products */,
 			);
