@@ -287,7 +287,6 @@ struct EditorView: View {
                 .transition(.scale.combined(with: .opacity))
             }
         }
-    
         .navigationBarHidden(true)
         .onAppear {
             if let img = image {

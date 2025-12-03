@@ -19,6 +19,14 @@ struct MultilineTextInputWrapper: UIViewRepresentable {
         
         // 设置压缩阻力
         textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        // 添加键盘 “收起” 按钮
+        let toolBar = UIToolbar(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44))
+        let spacer = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneButton = UIBarButtonItem(title: "收起", style: .done, target: context.coordinator, action: #selector(Coordinator.dismissKeyboard))
+        
+        toolBar.items = [spacer, doneButton]
+        toolBar.sizeToFit()
+        textView.inputAccessoryView = toolBar
         return textView
     }
     
@@ -52,6 +60,10 @@ struct MultilineTextInputWrapper: UIViewRepresentable {
         
         func textViewDidChange(_ textView: UITextView) {
             self.parent.text = textView.text
+        }
+        
+        @objc func dismissKeyboard() {
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         }
     }
 }
