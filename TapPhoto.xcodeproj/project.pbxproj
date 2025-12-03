@@ -23,6 +23,7 @@
 		E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75832EDC88B80084C64D /* EditState.swift */; };
 		E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */; };
 		E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */; };
+		E5C9C0572EE01105001AC2CF /* MultilineTextInputWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +45,7 @@
 		E5B39CE22ED9998D0053595A /* TapPhoto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapPhoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputSectionHeader.swift; sourceTree = "<group>"; };
+		E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextInputWrapper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +70,7 @@
 		E530B09D2EDC8F1200C925A7 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */,
 				E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */,
 				E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */,
 				E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */,
@@ -283,6 +286,7 @@
 				E530B09C2EDC8EFA00C925A7 /* HomeView.swift in Sources */,
 				E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */,
 				E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */,
+				E5C9C0572EE01105001AC2CF /* MultilineTextInputWrapper.swift in Sources */,
 				E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */,
 				E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */,
 				E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */,

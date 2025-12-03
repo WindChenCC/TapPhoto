@@ -2,7 +2,8 @@ import SwiftUI
 import Combine
 
 class EditorViewModel: ObservableObject {
-    // 输入
+    // 用于预览的低分辨率图
+    @Published var displayImage: UIImage?
     @Published var originalImage: UIImage? {
         didSet {
             editState.reset()
@@ -16,15 +17,25 @@ class EditorViewModel: ObservableObject {
                         self?.thumbnailImage = thumb
                     }
                 }
+                // 适配屏幕尺寸的预览图
+                DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                    let targetSize = self?.calculateDisplaySize(for: img) ?? CGSize(width: 1000, height: 1000)
+                    let display = self?.processingService.resize(image: img, to: targetSize)
+                    DispatchQueue.main.async {
+                        self?.displayImage = display
+                        // 初始渲染使用 displayImage
+                        self?.renderImage(scheduleUpdate: false)
+                    }
+                }
                 // 初始化裁剪框为全图
                 currentCropRect = CGRect(x: 0, y: 0, width: 1, height: 1)
             } else {
                 thumbnailImage = nil
+                displayImage = nil
             }
-            
-            renderImage(debounce: false)
         }
     }
+    
     
     // 编辑状态
     @Published var editState = EditState()
@@ -43,6 +54,7 @@ class EditorViewModel: ObservableObject {
     @Published var showSaveSuccessAlert = false
     @Published var isSaving = false
     
+    
     // 分享
     var sharingImage: UIImage?
     
@@ -58,12 +70,13 @@ class EditorViewModel: ObservableObject {
     
     private func setupFilterPipeline() {
         filterTrigger
-            .debounce(for: .milliseconds(100), scheduler: DispatchQueue.main)
+            .throttle(for: .milliseconds(32), scheduler: DispatchQueue.main, latest: true)
             .compactMap { [weak self] _ -> (UIImage, EditState)? in
-                guard let self = self, let img = self.originalImage else { return nil }
+                // 使用 displayImage 进行渲染 不使用原图
+                guard let self = self, let img = self.displayImage else { return nil }
                 return (img, self.editState)
             }
-            .receive(on: DispatchQueue.global(qos: .userInteractive))
+            .receive(on: DispatchQueue.global(qos: .userInteractive)) // 保持在高优先级后台线程处理
             .map { [weak self] (image, state) -> UIImage? in
                 return self?.processingService.processPreview(image: image, state: state)
             }
@@ -77,21 +90,11 @@ class EditorViewModel: ObservableObject {
     }
     
     func applyChanges() {
-        renderImage(debounce: true)
+        renderImage(scheduleUpdate: true)
     }
     
-    private func renderImage(debounce: Bool) {
-        if debounce {
-            filterTrigger.send()
-        } else {
-            guard let input = originalImage else { return }
-            let state = editState
-            DispatchQueue.global(qos: .userInteractive).async {
-                if let res = self.processingService.processPreview(image: input, state: state) {
-                    DispatchQueue.main.async { self.previewImage = res }
-                }
-            }
-        }
+    private func renderImage(scheduleUpdate: Bool) {
+        filterTrigger.send()
     }
     
     // 设置比例裁剪 (1:1, 4:3 等)
@@ -143,27 +146,27 @@ class EditorViewModel: ObservableObject {
     func rightRotate() {
         editState.rotation += 90
     }
-
+    
     
     func flipHorizontal() { editState.isFlippedH.toggle() }
     func flipVertical() { editState.isFlippedV.toggle() }
     
     func addText(_ text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
-            // 反向旋转角度  考虑图片的旋转
-            let counterRotation = Angle.degrees(-editState.rotation)
-            
-            let newLayer = TextLayerModel(
-                text: text,
-                color: color,
-                fontSize: fontSize,
-                fontName: fontName,
-                opacity: opacity,
-                scale: 1.0,
-                rotation: counterRotation,
-                position: CGPoint(x: 0.5, y: 0.5)
-            )
-            textLayers.append(newLayer)
-        }
+        // 反向旋转角度  考虑图片的旋转
+        let counterRotation = Angle.degrees(-editState.rotation)
+        
+        let newLayer = TextLayerModel(
+            text: text,
+            color: color,
+            fontSize: fontSize,
+            fontName: fontName,
+            opacity: opacity,
+            scale: 1.0,
+            rotation: counterRotation,
+            position: CGPoint(x: 0.5, y: 0.5)
+        )
+        textLayers.append(newLayer)
+    }
     
     func updateTextAttributes(id: UUID, text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
         if let index = textLayers.firstIndex(where: { $0.id == id }) {
@@ -184,12 +187,20 @@ class EditorViewModel: ObservableObject {
     }
     
     func saveImage() {
-        guard let processed = previewImage else { return }
+        // 保存时 从 originalImage 重新渲染
+        guard let baseImage = originalImage else { return }
         isSaving = true
         
         DispatchQueue.global(qos: .userInitiated).async {
+            // 对原图应用滤镜和调整参数
+            guard let processedOriginal = self.processingService.processPreview(image: baseImage, state: self.editState) else {
+                DispatchQueue.main.async { self.isSaving = false }
+                return
+            }
+            
+            // 将处理后的高清图用于最终渲染
             let finalImage = self.processingService.renderFinalImage(
-                baseImage: processed,
+                baseImage: processedOriginal,
                 state: self.editState,
                 textLayers: self.textLayers
             )
@@ -204,5 +215,22 @@ class EditorViewModel: ObservableObject {
                 }
             }
         }
+    }
+    
+    // 计算适合屏幕显示的尺寸
+    private func calculateDisplaySize(for image: UIImage) -> CGSize {
+        let maxDimension: CGFloat = 1280.0 // 限制最大边长
+        let width = image.size.width
+        let height = image.size.height
+        
+        if width > maxDimension || height > maxDimension {
+            let ratio = width / height
+            if ratio > 1 {
+                return CGSize(width: maxDimension, height: maxDimension / ratio)
+            } else {
+                return CGSize(width: maxDimension * ratio, height: maxDimension)
+            }
+        }
+        return image.size
     }
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // 文字图层视图
 struct TextLayer: View {
@@ -96,38 +97,51 @@ struct TextInputView: View {
     
     var onCommit: () -> Void
     @Environment(\.presentationMode) var presentationMode
+    // 控制输入框动态高度
+    @State private var inputHeight: CGFloat = 40
     
     let colors: [Color] = [.red, .white, .black, .orange, .yellow, .green, .blue, .purple]
     let fonts: [String] = ["System", "Courier", "Times New Roman", "Arial"]
+    
+    // SwiftUI Font 转换为 UIFont
+    private var uiFont: UIFont {
+        if fontName == "System" {
+            return UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        } else {
+            return UIFont(name: fontName, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
+        }
+    }
     
     var body: some View {
         NavigationView {
             VStack {
                 ZStack(alignment: .topLeading) {
                     if text.isEmpty {
-                        Text("请输出文本...")
+                        Text("请输入文本...")
                             .foregroundColor(.white.opacity(0.5))
                             .padding(.top, 16)
                             .padding(.leading, 12)
                             .font(.system(size: 20))
+                            .zIndex(10)
                     }
                     
-                    TextEditor(text: $text)
-                        .font(fontName == "System" ? .system(size: fontSize, weight: .bold) : .custom(fontName, size: fontSize))
-                        .foregroundColor(color)
-                        .opacity(opacity)
-                        .padding(8)
-                        .background(Color.clear)
-                        .onAppear() {
-                            // TODO: iOS16+ 需要 scrollContentBackground
-                            UITextView.appearance().backgroundColor = .clear
-                        }
-                    
+                    MultilineTextInputWrapper(
+                        text: $text,
+                        textColor: UIColor(color),
+                        font: uiFont,
+                        dynamicHeight: $inputHeight
+                    )
+                    .frame(height: inputHeight)
+                    .opacity(opacity)
                 }
+                .padding(12)
                 .background(Color.gray.opacity(0.1))
                 .cornerRadius(10)
-                .frame(height: 150)
+                .frame(minHeight: 60)
                 .padding(.horizontal)
+                .padding(.bottom, 20)
+                
+                
                 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -191,6 +205,7 @@ struct TextInputView: View {
                 }
             )
         }
+        .preferredColorScheme(.dark)
     }
 }
 
