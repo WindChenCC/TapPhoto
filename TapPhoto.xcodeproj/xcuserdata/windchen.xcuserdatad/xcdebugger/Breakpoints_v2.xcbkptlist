@@ -55,16 +55,16 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "61F6F7D4-9D2E-4FEE-B645-1672DA38A607"
+            uuid = "C7A15B70-0D00-4C20-8C86-E6765FE4D933"
             shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "TapPhoto/Features/Editor/Views/EditorComponents.swift"
+            filePath = "TapPhoto/Features/Editor/Views/EditorView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "5"
-            endingLineNumber = "5"
-            landmarkName = "TextLayer"
+            startingLineNumber = "3"
+            endingLineNumber = "3"
+            landmarkName = "EditorView"
             landmarkType = "14">
          </BreakpointContent>
       </BreakpointProxy>

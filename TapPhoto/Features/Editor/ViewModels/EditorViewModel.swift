@@ -54,7 +54,62 @@ class EditorViewModel: ObservableObject {
     @Published var showSaveSuccessAlert = false
     @Published var isSaving = false
     
+    // -- 文本工具
+    @Published var showTextInput = false
+    @Published var editingText = ""
+    @Published var editingColor: Color = .white
+    @Published var editingFontSize: CGFloat = 30
+    @Published var editingFontName: String = "System"
+    @Published var editingOpacity: Double = 1.0
+    var editingLayerId: UUID? = nil
     
+    func startAddingText() {
+        // 重置为默认值
+        editingText = ""
+        editingColor = .red
+        editingFontSize = 30
+        editingFontName = "System"
+        editingOpacity = 1.0
+        editingLayerId = nil // 标记为新增模式
+        
+        showTextInput = true
+    }
+    
+    func startEditingText(layer: TextLayerModel) {
+        editingText = layer.text
+        editingColor = layer.color
+        editingFontSize = layer.fontSize
+        editingFontName = layer.fontName
+        editingOpacity = layer.opacity
+        editingLayerId = layer.id // 标记为编辑模式
+        
+        showTextInput = true
+    }
+    
+    func saveText() {
+        guard !editingText.isEmpty else { return }
+        
+        if let id = editingLayerId {
+            // 更新现有图层
+            updateTextAttributes(
+                id: id,
+                text: editingText,
+                color: editingColor,
+                fontSize: editingFontSize,
+                fontName: editingFontName,
+                opacity: editingOpacity
+            )
+        } else {
+            // 新增图层
+            addText(
+                editingText,
+                color: editingColor,
+                fontSize: editingFontSize,
+                fontName: editingFontName,
+                opacity: editingOpacity
+            )
+        }
+    }
     // 分享
     var sharingImage: UIImage?
     

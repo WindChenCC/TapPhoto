@@ -14,10 +14,10 @@ struct HomeCardButton: View {
                 // 背景
                 color
                     .overlay(LinearGradient(
-                            gradient: Gradient(colors: [Color.white.opacity(0.15), Color.clear]),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                        gradient: Gradient(colors: [Color.white.opacity(0.15), Color.clear]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
                     )
                     .cornerRadius(24)
                     .shadow(color: color.opacity(0.4), radius: 8, x: 0, y: 5)

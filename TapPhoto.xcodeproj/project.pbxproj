@@ -16,7 +16,6 @@
 		E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */; };
 		E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0A82EDD705400C925A7 /* CollageMakerView.swift */; };
 		E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0AA2EDD92A700C925A7 /* FilterType.swift */; };
-		E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */; };
 		E530B0B12EDDC68400C925A7 /* HomeCardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */; };
 		E5AE75762EDC85540084C64D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5AE75722EDC85540084C64D /* Assets.xcassets */; };
 		E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75742EDC85540084C64D /* TapPhotoApp.swift */; };
@@ -24,6 +23,18 @@
 		E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */; };
 		E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */; };
 		E5C9C0572EE01105001AC2CF /* MultilineTextInputWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */; };
+		E5C9C05C2EE01A4B001AC2CF /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C05B2EE01A45001AC2CF /* HomeViewModel.swift */; };
+		E5C9C0642EE01B11001AC2CF /* TextInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0632EE01B0E001AC2CF /* TextInputView.swift */; };
+		E5C9C0672EE01B9F001AC2CF /* TextLayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0662EE01B8F001AC2CF /* TextLayerView.swift */; };
+		E5C9C0692EE01BAF001AC2CF /* CropOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0682EE01BA4001AC2CF /* CropOverlayView.swift */; };
+		E5C9C06C2EE01BC1001AC2CF /* FilteerToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C06B2EE01BBD001AC2CF /* FilteerToolView.swift */; };
+		E5C9C06E2EE01BC8001AC2CF /* CropToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C06D2EE01BC4001AC2CF /* CropToolView.swift */; };
+		E5C9C0702EE01BD0001AC2CF /* AdjustToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C06F2EE01BCB001AC2CF /* AdjustToolView.swift */; };
+		E5C9C0722EE01BE1001AC2CF /* RotateToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0712EE01BD3001AC2CF /* RotateToolView.swift */; };
+		E5C9C0742EE01CFC001AC2CF /* EditorButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0732EE01CE9001AC2CF /* EditorButtonView.swift */; };
+		E5C9C0762EE01DC3001AC2CF /* FilterThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0752EE01DC1001AC2CF /* FilterThumbnailView.swift */; };
+		E5C9C0782EE02104001AC2CF /* AdjustToolType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0772EE020FE001AC2CF /* AdjustToolType.swift */; };
+		E5C9C07A2EE02348001AC2CF /* TextToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0792EE02340001AC2CF /* TextToolView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,7 +47,6 @@
 		E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		E530B0A82EDD705400C925A7 /* CollageMakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollageMakerView.swift; sourceTree = "<group>"; };
 		E530B0AA2EDD92A700C925A7 /* FilterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterType.swift; sourceTree = "<group>"; };
-		E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorComponents.swift; sourceTree = "<group>"; };
 		E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardButton.swift; sourceTree = "<group>"; };
 		E530B0BB2EDDD91600C925A7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E5AE75722EDC85540084C64D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -46,6 +56,18 @@
 		E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputSectionHeader.swift; sourceTree = "<group>"; };
 		E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextInputWrapper.swift; sourceTree = "<group>"; };
+		E5C9C05B2EE01A45001AC2CF /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		E5C9C0632EE01B0E001AC2CF /* TextInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputView.swift; sourceTree = "<group>"; };
+		E5C9C0662EE01B8F001AC2CF /* TextLayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextLayerView.swift; sourceTree = "<group>"; };
+		E5C9C0682EE01BA4001AC2CF /* CropOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropOverlayView.swift; sourceTree = "<group>"; };
+		E5C9C06B2EE01BBD001AC2CF /* FilteerToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilteerToolView.swift; sourceTree = "<group>"; };
+		E5C9C06D2EE01BC4001AC2CF /* CropToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropToolView.swift; sourceTree = "<group>"; };
+		E5C9C06F2EE01BCB001AC2CF /* AdjustToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustToolView.swift; sourceTree = "<group>"; };
+		E5C9C0712EE01BD3001AC2CF /* RotateToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotateToolView.swift; sourceTree = "<group>"; };
+		E5C9C0732EE01CE9001AC2CF /* EditorButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorButtonView.swift; sourceTree = "<group>"; };
+		E5C9C0752EE01DC1001AC2CF /* FilterThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterThumbnailView.swift; sourceTree = "<group>"; };
+		E5C9C0772EE020FE001AC2CF /* AdjustToolType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustToolType.swift; sourceTree = "<group>"; };
+		E5C9C0792EE02340001AC2CF /* TextToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextToolView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +84,7 @@
 		E530B09A2EDC8EEC00C925A7 /* Home */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C05A2EE01A37001AC2CF /* ViewModels */,
 				E530B0AF2EDDC67300C925A7 /* Views */,
 			);
 			path = Home;
@@ -70,10 +93,10 @@
 		E530B09D2EDC8F1200C925A7 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */,
-				E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */,
-				E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */,
-				E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */,
+				E5C9C0652EE01B21001AC2CF /* Componets */,
+				E5C9C0612EE01AE9001AC2CF /* Sheets */,
+				E5C9C0602EE01AE3001AC2CF /* Tools */,
+				E5C9C05F2EE01ADE001AC2CF /* Canvas */,
 				E530B09E2EDC8F2000C925A7 /* EditorView.swift */,
 			);
 			path = Views;
@@ -106,7 +129,7 @@
 		E530B0AF2EDDC67300C925A7 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */,
+				E5C9C05D2EE01A5C001AC2CF /* Componets */,
 				E530B09B2EDC8EF200C925A7 /* HomeView.swift */,
 			);
 			path = Views;
@@ -117,7 +140,6 @@
 			children = (
 				E5AE757E2EDC85C70084C64D /* Utils */,
 				E5AE757D2EDC85BA0084C64D /* Resources */,
-				E5AE757C2EDC85B20084C64D /* Models */,
 				E5AE757B2EDC85AB0084C64D /* Services */,
 				E5AE757A2EDC859E0084C64D /* Features */,
 				E5AE75792EDC85990084C64D /* App */,
@@ -152,16 +174,6 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		E5AE757C2EDC85B20084C64D /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				E530B0AA2EDD92A700C925A7 /* FilterType.swift */,
-				E530B0922EDC8CFD00C925A7 /* TextLayerModel.swift */,
-				E5AE75832EDC88B80084C64D /* EditState.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
 		E5AE757D2EDC85BA0084C64D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -174,6 +186,7 @@
 		E5AE757E2EDC85C70084C64D /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C0562EE010F5001AC2CF /* MultilineTextInputWrapper.swift */,
 				E530B0A02EDC8F4E00C925A7 /* ImagePicker.swift */,
 			);
 			path = Utils;
@@ -182,6 +195,7 @@
 		E5AE75802EDC85ED0084C64D /* Editor */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C05E2EE01AA8001AC2CF /* Models */,
 				E530B0AE2EDDC64D00C925A7 /* ViewModels */,
 				E530B09D2EDC8F1200C925A7 /* Views */,
 			);
@@ -202,6 +216,73 @@
 				E5B39CE22ED9998D0053595A /* TapPhoto.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E5C9C05A2EE01A37001AC2CF /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C05B2EE01A45001AC2CF /* HomeViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		E5C9C05D2EE01A5C001AC2CF /* Componets */ = {
+			isa = PBXGroup;
+			children = (
+				E530B0B02EDDC67D00C925A7 /* HomeCardButton.swift */,
+			);
+			path = Componets;
+			sourceTree = "<group>";
+		};
+		E5C9C05E2EE01AA8001AC2CF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C0772EE020FE001AC2CF /* AdjustToolType.swift */,
+				E5AE75832EDC88B80084C64D /* EditState.swift */,
+				E530B0922EDC8CFD00C925A7 /* TextLayerModel.swift */,
+				E530B0AA2EDD92A700C925A7 /* FilterType.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E5C9C05F2EE01ADE001AC2CF /* Canvas */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C0682EE01BA4001AC2CF /* CropOverlayView.swift */,
+				E5C9C0662EE01B8F001AC2CF /* TextLayerView.swift */,
+			);
+			path = Canvas;
+			sourceTree = "<group>";
+		};
+		E5C9C0602EE01AE3001AC2CF /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C0792EE02340001AC2CF /* TextToolView.swift */,
+				E5C9C0712EE01BD3001AC2CF /* RotateToolView.swift */,
+				E5C9C06F2EE01BCB001AC2CF /* AdjustToolView.swift */,
+				E5C9C06D2EE01BC4001AC2CF /* CropToolView.swift */,
+				E5C9C06B2EE01BBD001AC2CF /* FilteerToolView.swift */,
+			);
+			path = Tools;
+			sourceTree = "<group>";
+		};
+		E5C9C0612EE01AE9001AC2CF /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C0632EE01B0E001AC2CF /* TextInputView.swift */,
+				E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		E5C9C0652EE01B21001AC2CF /* Componets */ = {
+			isa = PBXGroup;
+			children = (
+				E5C9C0752EE01DC1001AC2CF /* FilterThumbnailView.swift */,
+				E5C9C0732EE01CE9001AC2CF /* EditorButtonView.swift */,
+				E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */,
+			);
+			path = Componets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -276,7 +357,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E5C9C0782EE02104001AC2CF /* AdjustToolType.swift in Sources */,
+				E5C9C05C2EE01A4B001AC2CF /* HomeViewModel.swift in Sources */,
+				E5C9C0692EE01BAF001AC2CF /* CropOverlayView.swift in Sources */,
+				E5C9C06E2EE01BC8001AC2CF /* CropToolView.swift in Sources */,
 				E530B09F2EDC8F2700C925A7 /* EditorView.swift in Sources */,
+				E5C9C07A2EE02348001AC2CF /* TextToolView.swift in Sources */,
+				E5C9C0702EE01BD0001AC2CF /* AdjustToolView.swift in Sources */,
 				E530B0992EDC8ECE00C925A7 /* EditorViewModel.swift in Sources */,
 				E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */,
 				E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */,
@@ -285,13 +372,18 @@
 				E530B0952EDC8DED00C925A7 /* ImageProcessingService.swift in Sources */,
 				E530B09C2EDC8EFA00C925A7 /* HomeView.swift in Sources */,
 				E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */,
+				E5C9C0742EE01CFC001AC2CF /* EditorButtonView.swift in Sources */,
 				E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */,
 				E5C9C0572EE01105001AC2CF /* MultilineTextInputWrapper.swift in Sources */,
+				E5C9C06C2EE01BC1001AC2CF /* FilteerToolView.swift in Sources */,
 				E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */,
-				E530B0AD2EDD9DE100C925A7 /* EditorComponents.swift in Sources */,
+				E5C9C0672EE01B9F001AC2CF /* TextLayerView.swift in Sources */,
+				E5C9C0642EE01B11001AC2CF /* TextInputView.swift in Sources */,
 				E530B0A92EDD705A00C925A7 /* CollageMakerView.swift in Sources */,
 				E530B0B12EDDC68400C925A7 /* HomeCardButton.swift in Sources */,
 				E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */,
+				E5C9C0722EE01BE1001AC2CF /* RotateToolView.swift in Sources */,
+				E5C9C0762EE01DC3001AC2CF /* FilterThumbnailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
