@@ -22,6 +22,7 @@
 		E5AE75782EDC85540084C64D /* TapPhotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75742EDC85540084C64D /* TapPhotoApp.swift */; };
 		E5AE75842EDC88BB0084C64D /* EditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AE75832EDC88B80084C64D /* EditState.swift */; };
 		E5C9C0512EDEF704001AC2CF /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */; };
+		E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +43,7 @@
 		E5AE75832EDC88B80084C64D /* EditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditState.swift; sourceTree = "<group>"; };
 		E5B39CE22ED9998D0053595A /* TapPhoto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapPhoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputSectionHeader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,6 +68,7 @@
 		E530B09D2EDC8F1200C925A7 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E5C9C0542EDFDE11001AC2CF /* TextInputSectionHeader.swift */,
 				E5C9C0502EDEF6FB001AC2CF /* ShareSheet.swift */,
 				E530B0AC2EDD9DDB00C925A7 /* EditorComponents.swift */,
 				E530B09E2EDC8F2000C925A7 /* EditorView.swift */,
@@ -272,6 +275,7 @@
 			files = (
 				E530B09F2EDC8F2700C925A7 /* EditorView.swift in Sources */,
 				E530B0992EDC8ECE00C925A7 /* EditorViewModel.swift in Sources */,
+				E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */,
 				E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */,
 				E530B0972EDC8EB200C925A7 /* PhotoLibraryService.swift in Sources */,
 				E530B0932EDC8D0300C925A7 /* LayerModel.swift in Sources */,

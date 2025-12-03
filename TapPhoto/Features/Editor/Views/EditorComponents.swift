@@ -5,14 +5,26 @@ struct TextLayer: View {
     let layer: TextLayerModel
     var viewModel: EditorViewModel
     
+    // 双击回调
+    var onDoubleTap: () -> Void
+    
     @State private var currentScale: CGFloat = 1.0
     @State private var currentRotation: Angle = .zero
     @State private var dragOffset: CGSize = .zero
     
+    private var textFont: Font {
+        if layer.fontName == "System" {
+            return .system(size: layer.fontSize, weight: .bold)
+        } else {
+            return .custom(layer.fontName, size: layer.fontSize)
+        }
+    }
+    
     var body: some View {
         Text(layer.text)
-            .font(.system(size: layer.fontSize, weight: .bold))
+            .font(textFont)
             .foregroundColor(layer.color)
+            .opacity(layer.opacity)
             .padding(8)
             .background(Color.white.opacity(0.001)) // 扩大点击区域
             .overlay(
@@ -22,9 +34,10 @@ struct TextLayer: View {
             .scaleEffect(layer.scale * currentScale)
             .rotationEffect(layer.rotation + currentRotation)
             .position(x: layer.position.x + dragOffset.width, y: layer.position.y + dragOffset.height)
+            .onTapGesture(count: 2) { onDoubleTap() }
             .gesture(
                 SimultaneousGesture(
-                    // 1. 拖拽
+                    // 拖拽
                     DragGesture()
                         .onChanged { val in dragOffset = val.translation }
                         .onEnded { val in
@@ -33,7 +46,7 @@ struct TextLayer: View {
                             viewModel.updateTextLayer(id: layer.id, position: newPos)
                             dragOffset = .zero
                         },
-                    // 2. 旋转和缩放
+                    // 旋转和缩放
                     MagnificationGesture()
                         .onChanged { val in currentScale = val }
                         .onEnded { val in
@@ -56,37 +69,97 @@ struct TextLayer: View {
 struct TextInputView: View {
     @Binding var text: String
     @Binding var color: Color
+    @Binding var fontSize: CGFloat
+    @Binding var fontName: String
+    @Binding var opacity: Double
+    
     var onCommit: () -> Void
     @Environment(\.presentationMode) var presentationMode
     
-    let colors: [Color] = [.white, .black, .red, .orange, .yellow, .green, .blue, .purple]
+    let colors: [Color] = [.red, .white, .black, .orange, .yellow, .green, .blue, .purple]
+    let fonts: [String] = ["System", "Courier", "Times New Roman", "Arial"]
     
     var body: some View {
         NavigationView {
             VStack {
-                TextField("请输入文字...", text: $text)
-                    .font(.system(size: 30))
-                    .padding()
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(10)
-                    .padding()
+                ZStack(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text("请输出文本...")
+                            .foregroundColor(.white.opacity(0.5))
+                            .padding(.top, 16)
+                            .padding(.leading, 12)
+                            .font(.system(size: 20))
+                    }
+                    
+                    TextEditor(text: $text)
+                        .font(fontName == "System" ? .system(size: fontSize, weight: .bold) : .custom(fontName, size: fontSize))
+                        .foregroundColor(color)
+                        .opacity(opacity)
+                        .padding(8)
+                        .background(Color.clear)
+                        .onAppear() {
+                            // TODO: iOS16+ 需要 scrollContentBackground
+                            UITextView.appearance().backgroundColor = .clear
+                        }
+                    
+                }
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(10)
+                .frame(height: 150)
+                .padding(.horizontal)
                 
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
-                        ForEach(colors, id: \.self) { c in
-                            Circle()
-                                .fill(c)
-                                .frame(width: 40, height: 40)
-                                .overlay(
-                                    Circle().stroke(Color.gray, lineWidth: color == c ? 3 : 0)
-                                )
-                                .onTapGesture { color = c }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        TextInputSectionHeader(title: "颜色")
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack {
+                                ForEach(colors, id: \.self) { c in
+                                    Circle()
+                                        .fill(c)
+                                        .frame(width: 40, height: 40)
+                                        .overlay(
+                                            Circle().stroke(Color.gray, lineWidth: color == c ? 3 : 0)
+                                        )
+                                        .onTapGesture { color = c }
+                                }
+                                ColorPicker("", selection: $color).labelsHidden()
+                            }
+                            .padding(.horizontal)
+                            .padding(5)
+                        }
+                        
+                        TextInputSectionHeader(title: "字号：\(Int(fontSize))")
+                        Slider(value: $fontSize, in: 12...36, step: 1)
+                            .accentColor(.blue)
+                            .padding(.horizontal)
+                        
+                        TextInputSectionHeader(title: "透明度：\(Int(opacity * 100))%")
+                        Slider(value: $opacity, in: 0.5...1.0, step: 0.05)
+                            .accentColor(.blue)
+                            .padding(.horizontal)
+                        
+                        TextInputSectionHeader(title: "字体")
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 10) {
+                                ForEach(fonts, id: \.self) { f in
+                                    Text(f == "System" ? "默认" : f)
+                                        .font(f == "System" ? .system(size: 16) : .custom(f, size: 16))
+                                        .padding(.horizontal, 15)
+                                        .padding(.vertical, 8)
+                                        .background(fontName == f ? Color.blue : Color.white)
+                                        .foregroundColor(fontName == f ? .white : .black)
+                                        .cornerRadius(8)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 8)
+                                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                        )
+                                        .onTapGesture { fontName = f }
+                                }
+                            }
+                            .padding(.horizontal)
                         }
                     }
-                    .padding()
                 }
-                
-                Spacer()
             }
             .navigationTitle("编辑文字")
             .navigationBarItems(
@@ -125,9 +198,9 @@ struct TabButton: View {
 // 比例按钮
 struct RatioButton: View {
     let label: String
-    let ratio: CGFloat?      // 如果是 nil，代表"自由"或"原图"（具体含义由 ViewModel 决定）
-    var currentRatio: CGFloat? = nil // 可选，用于判断是否选中
-    var isSelected: Bool? = nil      // 如果外部直接传入选中状态，优先使用这个
+    let ratio: CGFloat?
+    var currentRatio: CGFloat? = nil
+    var isSelected: Bool? = nil
     let action: () -> Void
     
     // 计算属性：判断是否选中
@@ -151,7 +224,7 @@ struct RatioButton: View {
     }
 }
 
-// MARK: - 5. 图标按钮 (旋转/翻转)
+// 图标按钮 (旋转/翻转)
 struct IconButton: View {
     let icon: String
     let label: String

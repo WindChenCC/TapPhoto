@@ -17,6 +17,13 @@ struct EditorView: View {
     @State private var tempText = ""
     @State private var tempTextColor: Color = .white
     
+    @State private var tempFontSize: CGFloat = 30
+    @State private var tempFontName: String = "System"
+    @State private var tempOpacity: Double = 1.0
+    
+    @State private var editingLayerId: UUID? = nil
+    
+    
     // 系统分享表单显示
     @State private var showShareSheet = false
     
@@ -25,6 +32,7 @@ struct EditorView: View {
     @State private var lastCanvasScale: CGFloat = 1.0
     @State private var canvasOffset: CGSize = .zero
     @State private var lastCanvasOffset: CGSize = .zero
+
     
     private let topBarHeight: CGFloat = 180
     private let bottomToolHeight: CGFloat = 200
@@ -116,7 +124,15 @@ struct EditorView: View {
                                     .scaledToFit()
                                 // 文字层
                                 ForEach(viewModel.textLayers) { layer in
-                                    TextLayer(layer: layer, viewModel: viewModel)
+                                    TextLayer(layer: layer, viewModel: viewModel) {
+                                        self.editingLayerId = layer.id
+                                        self.tempText = layer.text
+                                        self.tempTextColor = layer.color
+                                        self.tempFontSize = layer.fontSize
+                                        self.tempFontName = layer.fontName
+                                        self.tempOpacity = layer.opacity
+                                        self.showTextInput = true
+                                    }
                                 }
                             }
                             .position(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -273,10 +289,36 @@ struct EditorView: View {
             }
         }
         .sheet(isPresented: $showTextInput) {
-            TextInputView(text: $tempText, color: $tempTextColor) {
+            TextInputView(
+                text: $tempText,
+                color: $tempTextColor,
+                fontSize: $tempFontSize,
+                fontName: $tempFontName,
+                opacity: $tempOpacity
+            ) {
                 if !tempText.isEmpty {
-                    viewModel.addText(tempText, color: tempTextColor)
+                    if let id = editingLayerId {
+                        // 重新编辑文本
+                        viewModel.updateTextAttributes(
+                            id: id,
+                            text: tempText,
+                            color: tempTextColor,
+                            fontSize: tempFontSize,
+                            fontName: tempFontName,
+                            opacity: tempOpacity
+                        )
+                    } else {
+                        // 新添加文本
+                        viewModel.addText(
+                            tempText,
+                            color: tempTextColor,
+                            fontSize: tempFontSize,
+                            fontName: tempFontName,
+                            opacity: tempOpacity
+                        )
+                    }
                 }
+                editingLayerId = nil
             }
         }
         // 系统分享
@@ -480,6 +522,10 @@ struct EditorView: View {
         case .text:
             Button(action: {
                 tempText = ""
+                tempTextColor = .red
+                tempFontSize = 30
+                tempFontName = "System"
+                tempOpacity = 1.0
                 showTextInput = true
             }) {
                 HStack {

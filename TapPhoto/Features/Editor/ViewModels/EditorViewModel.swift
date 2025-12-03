@@ -148,13 +148,26 @@ class EditorViewModel: ObservableObject {
     func flipHorizontal() { editState.isFlippedH.toggle() }
     func flipVertical() { editState.isFlippedV.toggle() }
     
-    func addText(_ text: String, color: Color) {
+    func addText(_ text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
         let newLayer = TextLayerModel(
             text: text,
+            color: color,
+            fontSize: fontSize,
+            fontName: fontName,
+            opacity: opacity,
             position: CGPoint(x: UIScreen.main.bounds.width/2, y: UIScreen.main.bounds.height/3),
-            color: color
         )
         textLayers.append(newLayer)
+    }
+    
+    func updateTextAttributes(id: UUID, text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
+        if let index = textLayers.firstIndex(where: { $0.id == id }) {
+            textLayers[index].text = text
+            textLayers[index].color = color
+            textLayers[index].fontSize = fontSize
+            textLayers[index].fontName = fontName
+            textLayers[index].opacity = opacity
+        }
     }
     
     func updateTextLayer(id: UUID, position: CGPoint? = nil, scale: CGFloat? = nil, rotation: Angle? = nil) {
