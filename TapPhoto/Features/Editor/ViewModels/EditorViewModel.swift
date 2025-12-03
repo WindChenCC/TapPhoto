@@ -149,16 +149,21 @@ class EditorViewModel: ObservableObject {
     func flipVertical() { editState.isFlippedV.toggle() }
     
     func addText(_ text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
-        let newLayer = TextLayerModel(
-            text: text,
-            color: color,
-            fontSize: fontSize,
-            fontName: fontName,
-            opacity: opacity,
-            position: CGPoint(x: UIScreen.main.bounds.width/2, y: UIScreen.main.bounds.height/3),
-        )
-        textLayers.append(newLayer)
-    }
+            // 反向旋转角度  考虑图片的旋转
+            let counterRotation = Angle.degrees(-editState.rotation)
+            
+            let newLayer = TextLayerModel(
+                text: text,
+                color: color,
+                fontSize: fontSize,
+                fontName: fontName,
+                opacity: opacity,
+                scale: 1.0,
+                rotation: counterRotation,
+                position: CGPoint(x: 0.5, y: 0.5)
+            )
+            textLayers.append(newLayer)
+        }
     
     func updateTextAttributes(id: UUID, text: String, color: Color, fontSize: CGFloat, fontName: String, opacity: Double) {
         if let index = textLayers.firstIndex(where: { $0.id == id }) {

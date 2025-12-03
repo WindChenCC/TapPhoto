@@ -23,13 +23,13 @@ class ImageProcessingService {
         }
         return nil
     }
-
+    
     // 滤镜实现
     private func applyFilter(_ input: CIImage, type: FilterType) -> CIImage {
         switch type {
         case .original:
             return input
-               
+            
         case .mono:
             // 黑白：将饱和度降为 0
             let filter = CIFilter.colorControls()
@@ -128,53 +128,100 @@ class ImageProcessingService {
         return nil
     }
     
+    
     // 最终渲染
     func renderFinalImage(baseImage: UIImage, state: EditState, textLayers: [TextLayerModel]) -> UIImage {
+        // 计算旋转后的画布尺寸
+        let rotationAngle = CGFloat(state.rotation * .pi / 180)
+        let transform = CGAffineTransform(rotationAngle: rotationAngle)
+        let originalRect = CGRect(origin: .zero, size: baseImage.size)
+        let rotatedRect = originalRect.applying(transform)
+        let newSize = CGSize(width: ceil(rotatedRect.width), height: ceil(rotatedRect.height))
+        
         let format = UIGraphicsImageRendererFormat()
         format.scale = baseImage.scale
-        let renderer = UIGraphicsImageRenderer(size: baseImage.size, format: format)
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
         
         return renderer.image { ctx in
             let c = ctx.cgContext
+            c.setAllowsAntialiasing(true)
+            c.setShouldAntialias(true)
+            
             c.saveGState()
             
-            c.translateBy(x: baseImage.size.width / 2, y: baseImage.size.height / 2)
+            // 变换坐标系
+            c.translateBy(x: newSize.width / 2, y: newSize.height / 2)
+            c.rotate(by: rotationAngle)
             
             if state.isFlippedH { c.scaleBy(x: -1, y: 1) }
             if state.isFlippedV { c.scaleBy(x: 1, y: -1) }
             
-            c.rotate(by: CGFloat(state.rotation * .pi / 180))
+            // 绘制底图
+            baseImage.draw(in: CGRect(
+                x: -baseImage.size.width / 2,
+                y: -baseImage.size.height / 2,
+                width: baseImage.size.width,
+                height: baseImage.size.height
+            ))
             
-            baseImage.draw(in: CGRect(x: -baseImage.size.width / 2,
-                                      y: -baseImage.size.height / 2,
-                                      width: baseImage.size.width,
-                                      height: baseImage.size.height))
+            // 绘制添文字图层
+            let referenceWidth: CGFloat = 375.0
+            let scaleFactor = baseImage.size.width / referenceWidth
             
+            for layer in textLayers {
+                let actualFontSize = layer.fontSize * scaleFactor * layer.scale
+                
+                var textFont = UIFont.systemFont(ofSize: actualFontSize, weight: .bold)
+                if layer.fontName != "System",
+                   let customFont = UIFont(name: layer.fontName, size: actualFontSize) {
+                    textFont = customFont
+                }
+                
+                let textAttrs: [NSAttributedString.Key: Any] = [
+                    .font: textFont,
+                    .foregroundColor: UIColor(layer.color).withAlphaComponent(layer.opacity)
+                ]
+                
+                let string = layer.text as NSString
+                let textSize = string.size(withAttributes: textAttrs)
+                
+                let drawX = (layer.position.x - 0.5) * baseImage.size.width
+                let drawY = (layer.position.y - 0.5) * baseImage.size.height
+                
+                c.saveGState()
+                c.translateBy(x: drawX, y: drawY)
+                c.rotate(by: CGFloat(layer.rotation.radians))
+                
+                let drawRect = CGRect(
+                    x: -textSize.width / 2,
+                    y: -textSize.height / 2,
+                    width: textSize.width,
+                    height: textSize.height
+                )
+                string.draw(in: drawRect, withAttributes: textAttrs)
+                c.restoreGState()
+            }
+            
+            // 恢复绘图状态
             c.restoreGState()
             
-            // 水印
+            // 绘制水印
             let watermarkText = "训练营"
-            let fontDescriptor = UIFont.systemFont(ofSize:  100, weight: .bold).fontDescriptor.withDesign(.rounded) ?? UIFont.systemFont(ofSize: 100, weight: .bold).fontDescriptor
+            let fontDescriptor = UIFont.systemFont(ofSize: 100, weight: .bold).fontDescriptor.withDesign(.rounded) ?? UIFont.systemFont(ofSize: 100, weight: .bold).fontDescriptor
             let font = UIFont(descriptor: fontDescriptor, size: 100)
-
+            
             let attrs: [NSAttributedString.Key: Any] = [
                 .font: font,
                 .foregroundColor: UIColor.white.withAlphaComponent(0.5)
             ]
             let attrStr = NSAttributedString(string: watermarkText, attributes: attrs)
             let size = attrStr.size()
-            let point = CGPoint(x: baseImage.size.width - size.width - 40,
-                                y: baseImage.size.height - size.height - 40)
-            attrStr.draw(at: point)
             
-            // 文字图层
-            for layer in textLayers {
-                let textAttrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.boldSystemFont(ofSize: layer.fontSize * 3),
-                    .foregroundColor: UIColor(layer.color)
-                ]
-                (layer.text as NSString).draw(at: layer.position, withAttributes: textAttrs)
-            }
+            let point = CGPoint(
+                x: newSize.width - size.width - 40,
+                y: newSize.height - size.height - 40
+            )
+            attrStr.draw(at: point)
         }
     }
 }

@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E530B0932EDC8D0300C925A7 /* LayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0922EDC8CFD00C925A7 /* LayerModel.swift */; };
+		E530B0932EDC8D0300C925A7 /* TextLayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0922EDC8CFD00C925A7 /* TextLayerModel.swift */; };
 		E530B0952EDC8DED00C925A7 /* ImageProcessingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0942EDC8DE300C925A7 /* ImageProcessingService.swift */; };
 		E530B0972EDC8EB200C925A7 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0962EDC8E9F00C925A7 /* PhotoLibraryService.swift */; };
 		E530B0992EDC8ECE00C925A7 /* EditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E530B0982EDC8EC700C925A7 /* EditorViewModel.swift */; };
@@ -26,7 +26,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		E530B0922EDC8CFD00C925A7 /* LayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerModel.swift; sourceTree = "<group>"; };
+		E530B0922EDC8CFD00C925A7 /* TextLayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextLayerModel.swift; sourceTree = "<group>"; };
 		E530B0942EDC8DE300C925A7 /* ImageProcessingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageProcessingService.swift; sourceTree = "<group>"; };
 		E530B0962EDC8E9F00C925A7 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
 		E530B0982EDC8EC700C925A7 /* EditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViewModel.swift; sourceTree = "<group>"; };
@@ -153,7 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				E530B0AA2EDD92A700C925A7 /* FilterType.swift */,
-				E530B0922EDC8CFD00C925A7 /* LayerModel.swift */,
+				E530B0922EDC8CFD00C925A7 /* TextLayerModel.swift */,
 				E5AE75832EDC88B80084C64D /* EditState.swift */,
 			);
 			path = Models;
@@ -278,7 +278,7 @@
 				E5C9C0552EDFDE18001AC2CF /* TextInputSectionHeader.swift in Sources */,
 				E530B0AB2EDD92AA00C925A7 /* FilterType.swift in Sources */,
 				E530B0972EDC8EB200C925A7 /* PhotoLibraryService.swift in Sources */,
-				E530B0932EDC8D0300C925A7 /* LayerModel.swift in Sources */,
+				E530B0932EDC8D0300C925A7 /* TextLayerModel.swift in Sources */,
 				E530B0952EDC8DED00C925A7 /* ImageProcessingService.swift in Sources */,
 				E530B09C2EDC8EFA00C925A7 /* HomeView.swift in Sources */,
 				E530B0A12EDC8F5300C925A7 /* ImagePicker.swift in Sources */,

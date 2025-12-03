@@ -9,5 +9,6 @@ struct TextLayerModel: Identifiable {
     var opacity: Double = 1.0
     var scale: CGFloat = 1.0
     var rotation: Angle = .zero
-    var position: CGPoint = CGPoint(x: 200, y: 200)
+    // 归一化坐标  在图片上的位置
+    var position: CGPoint = CGPoint(x: 0.5, y: 0.5)
 }

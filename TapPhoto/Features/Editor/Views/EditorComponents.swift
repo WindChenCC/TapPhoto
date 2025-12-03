@@ -4,6 +4,8 @@ import SwiftUI
 struct TextLayer: View {
     let layer: TextLayerModel
     var viewModel: EditorViewModel
+    let imageSize: CGSize
+    let viewSize: CGSize
     
     // 双击回调
     var onDoubleTap: () -> Void
@@ -20,7 +22,23 @@ struct TextLayer: View {
         }
     }
     
+    var imageDIsplayRect: CGRect {
+        let widthRation = viewSize.width / imageSize.width
+        let heightRation = viewSize.height / imageSize.height
+        let scale = min(widthRation, heightRation)
+        
+        let w = imageSize.width * scale
+        let h = imageSize.height * scale
+        let x = (viewSize.width - w) / 2
+        let y = (viewSize.width - h) / 2
+        
+        return CGRect(x: x, y: y, width: w, height: h)
+    }
+    
     var body: some View {
+        let displayRect = imageDIsplayRect
+        let screenX = displayRect.minX + layer.position.x * displayRect.width
+        let screenY = displayRect.minY + layer.position.y * displayRect.height
         Text(layer.text)
             .font(textFont)
             .foregroundColor(layer.color)
@@ -33,7 +51,7 @@ struct TextLayer: View {
             )
             .scaleEffect(layer.scale * currentScale)
             .rotationEffect(layer.rotation + currentRotation)
-            .position(x: layer.position.x + dragOffset.width, y: layer.position.y + dragOffset.height)
+            .position(x: screenX + dragOffset.width, y: screenY + dragOffset.height)
             .onTapGesture(count: 2) { onDoubleTap() }
             .gesture(
                 SimultaneousGesture(
@@ -41,8 +59,11 @@ struct TextLayer: View {
                     DragGesture()
                         .onChanged { val in dragOffset = val.translation }
                         .onEnded { val in
-                            let newPos = CGPoint(x: layer.position.x + val.translation.width,
-                                                 y: layer.position.y + val.translation.height)
+                            let deltaX = val.translation.width / displayRect.width
+                            let deltaY = val.translation.height / displayRect.height
+                            
+                            let newPos = CGPoint(x: layer.position.x + deltaX,
+                                                 y: layer.position.y + deltaY)
                             viewModel.updateTextLayer(id: layer.id, position: newPos)
                             dragOffset = .zero
                         },

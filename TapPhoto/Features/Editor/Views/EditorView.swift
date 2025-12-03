@@ -124,15 +124,22 @@ struct EditorView: View {
                                     .scaledToFit()
                                 // 文字层
                                 ForEach(viewModel.textLayers) { layer in
-                                    TextLayer(layer: layer, viewModel: viewModel) {
-                                        self.editingLayerId = layer.id
-                                        self.tempText = layer.text
-                                        self.tempTextColor = layer.color
-                                        self.tempFontSize = layer.fontSize
-                                        self.tempFontName = layer.fontName
-                                        self.tempOpacity = layer.opacity
-                                        self.showTextInput = true
-                                    }
+                                    TextLayer(
+                                        layer: layer,
+                                        viewModel: viewModel,
+                                        imageSize: preview.size,
+                                        viewSize: geo.size,
+                                        onDoubleTap: {
+                                            self.editingLayerId = layer.id
+                                            self.tempText = layer.text
+                                            self.tempTextColor = layer.color
+                                            self.tempFontSize = layer.fontSize
+                                            self.tempFontName = layer.fontName
+                                            self.tempOpacity = layer.opacity
+                                            self.showTextInput = true
+                                        },
+                                        
+                                    )
                                 }
                             }
                             .position(x: geo.size.width / 2, y: geo.size.height / 2)
@@ -184,7 +191,6 @@ struct EditorView: View {
                                 .foregroundColor(.white)
                         }
                     }
-//                    .clipped()
                 }
                 .frame(height: UIScreen.main.bounds.height - topBarHeight - bottomToolHeight)
                 Spacer()
